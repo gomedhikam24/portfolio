@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Srikar Gomedhikam | SAP S/4HANA Consultant</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.0.8/index.min.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.0.15/index.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b1c3d;--gold:#c9a84c;--gold-light:#f0d890;--cream:#faf8f3;
+  --text:#1a1a2e;--muted:#6b7280;--border:rgba(201,168,76,0.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(11,28,61,0.97);display:flex;align-items:center;
+  justify-content:space-between;padding:0 3rem;height:64px;
+  border-bottom:1px solid rgba(201,168,76,0.2);
+}
+.nav-logo{font-family:'Playfair Display',Georgia,serif;color:var(--gold);font-size:1.1rem;letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;letter-spacing:0.05em;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  background:var(--navy);padding:8rem 3rem 4rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-40%;right:-15%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 70%);
+}
+.hero-eyebrow{color:var(--gold);font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.2rem}
+.hero-name{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.8rem,6vw,5rem);color:#fff;line-height:1.1;margin-bottom:1rem}
+.hero-name span{color:var(--gold)}
+.hero-title{font-size:1.05rem;color:rgba(255,255,255,0.6);font-weight:300;margin-bottom:2.5rem;max-width:540px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:3rem}
+.tag{background:rgba(201,168,76,0.12);color:var(--gold-light);border:1px solid rgba(201,168,76,0.3);padding:0.35rem 1rem;border-radius:2rem;font-size:0.78rem;letter-spacing:0.05em}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:500;padding:0.75rem 2rem;border-radius:0.25rem;text-decoration:none;font-size:0.9rem;letter-spacing:0.05em;transition:transform 0.2s,box-shadow 0.2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,0.35)}
+.btn-outline{border:1px solid rgba(201,168,76,0.5);color:var(--gold);padding:0.75rem 2rem;border-radius:0.25rem;text-decoration:none;font-size:0.9rem;letter-spacing:0.05em;transition:background 0.2s;display:inline-block}
+.btn-outline:hover{background:rgba(201,168,76,0.1)}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap}
+.stat-num{font-family:'Playfair Display',Georgia,serif;font-size:2rem;color:var(--gold);display:block}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase}
+
+section{padding:6rem 3rem}
+.section-label{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',Georgia,serif;font-size:2.2rem;color:var(--navy);margin-bottom:3rem;line-height:1.2}
+.section-title em{color:var(--gold);font-style:normal}
+
+.about-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text{color:var(--muted);font-size:1rem;line-height:1.9}
+.about-text p+p{margin-top:1rem}
+.lang-grid{display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem}
+.lang-row{display:flex;align-items:center;gap:1rem}
+.lang-name{font-size:0.85rem;font-weight:500;width:70px;color:var(--navy)}
+.lang-bar-bg{flex:1;height:4px;background:rgba(11,28,61,0.08);border-radius:2px}
+.lang-bar{height:100%;border-radius:2px;background:var(--gold)}
+.lang-level{font-size:0.75rem;color:var(--muted);width:50px;text-align:right}
+
+.skills-section{background:var(--cream)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem}
+.skill-card{background:#fff;border:1px solid var(--border);border-radius:0.5rem;padding:1.25rem 1rem;text-align:center;transition:transform 0.2s,box-shadow 0.2s}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(201,168,76,0.15)}
+.skill-icon{font-size:1.4rem;margin-bottom:0.5rem}
+.skill-name{font-size:0.82rem;font-weight:500;color:var(--navy)}
+
+.experience-section{background:var(--navy)}
+.experience-section .section-title{color:#fff}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(201,168,76,0.3)}
+.timeline-item{position:relative;margin-bottom:3rem;padding-left:1.5rem}
+.timeline-dot{position:absolute;left:-2.45rem;top:0.35rem;width:10px;height:10px;background:var(--gold);border-radius:50%;border:2px solid var(--navy);box-shadow:0 0 0 3px rgba(201,168,76,0.3)}
+.exp-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:0.5rem;padding:1.5rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem}
+.exp-client{font-size:1.2rem;font-weight:500;color:#fff;margin-bottom:0.25rem}
+.exp-role{font-family:'Playfair Display',Georgia,serif;font-size:1rem;color:var(--gold)}
+.exp-company{font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:0.2rem}
+.exp-date{font-size:0.78rem;color:var(--gold);background:rgba(201,168,76,0.1);padding:0.25rem 0.75rem;border-radius:2rem;white-space:nowrap}
+.exp-type{font-size:0.7rem;background:rgba(201,168,76,0.15);color:var(--gold-light);border:1px solid rgba(201,168,76,0.25);padding:0.15rem 0.55rem;border-radius:2rem;margin-left:0.5rem;vertical-align:middle}
+.exp-list{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem}
+.exp-list li{font-size:0.87rem;color:rgba(255,255,255,0.65);padding-left:1.2rem;position:relative}
+.exp-list li::before{content:'›';position:absolute;left:0;color:var(--gold)}
+
+.contact-section{background:#fff;text-align:center}
+.contact-info{display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem;margin-top:2rem}
+.contact-item{display:flex;flex-direction:column;align-items:center;gap:0.4rem}
+.contact-icon{width:48px;height:48px;background:rgba(201,168,76,0.1);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.contact-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+.contact-value{font-size:0.9rem;font-weight:500;color:var(--navy)}
+
+footer{background:var(--navy);text-align:center;padding:2rem}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+
+@media(max-width:680px){
+  nav{padding:0 1.5rem}.nav-links{gap:1rem}
+  section{padding:4rem 1.5rem}.hero{padding:7rem 1.5rem 3rem}
+  .about-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SG</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">SAP S/4HANA Consultant</p>
+  <h1 class="hero-name">Srikar<br><span>Gomedhikam</span></h1>
+  <p class="hero-title">Transforming enterprise sales operations through expert SAP S/4HANA implementation — from Order-to-Cash optimisation to seamless cross-module integration.</p>
+  <div class="hero-tags">
+    <span class="tag">SAP SD</span>
+    <span class="tag">S/4HANA</span>
+    <span class="tag">Order-to-Cash</span>
+    <span class="tag">BRF+</span>
+    <span class="tag">Business Partner</span>
+    <span class="tag">CVI</span>
+    <span class="tag">RICEFW</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#experience" class="btn-primary">View Experience</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div><span class="stat-num">5+</span><span class="stat-label">Years Experience</span></div>
+    <div><span class="stat-num">4</span><span class="stat-label">Major Clients</span></div>
+    <div><span class="stat-num">2</span><span class="stat-label">Project Types</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <p class="section-label">About Me</p>
+  <h2 class="section-title">Bridging Business Needs<br>with <em>SAP Excellence</em></h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-text">
+        <p>I am an experienced SAP S/4HANA Sales Consultant specialising in the implementation and enhancement of the simplified Order-to-Cash (OTC) cycle. Based in Nellore, India, I bring deep expertise in Business Partner (BP) configuration and Customer-Vendor Integration (CVI).</p>
+        <p>My work spans global enterprise clients including Johnson &amp; Johnson, BMW, and Rezayat Group — delivering robust SAP SD solutions that optimise workflows and drive operational efficiency through modern output management with BRF+.</p>
+        <p>B.Tech in Civil Engineering from Geethanjali Institute of Science &amp; Technology (2017), I transitioned into the SAP ecosystem and built a strong foundation across implementation and support engagements.</p>
+      </div>
+      <div style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;color:var(--navy)">Nellore</div><div style="font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Location</div></div>
+        <div style="text-align:center"><div style="font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;color:var(--navy)">Cricket</div><div style="font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Hobby</div></div>
+        <div style="text-align:center"><div style="font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;color:var(--navy)">5 langs</div><div style="font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase">Spoken</div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem">Languages</p>
+      <div class="lang-grid">
+        <div class="lang-row"><span class="lang-name">Telugu</span><div class="lang-bar-bg"><div class="lang-bar" style="width:100%"></div></div><span class="lang-level">Native</span></div>
+        <div class="lang-row"><span class="lang-name">English</span><div class="lang-bar-bg"><div class="lang-bar" style="width:85%"></div></div><span class="lang-level">C1</span></div>
+        <div class="lang-row"><span class="lang-name">Hindi</span><div class="lang-bar-bg"><div class="lang-bar" style="width:35%"></div></div><span class="lang-level">A2</span></div>
+        <div class="lang-row"><span class="lang-name">Tamil</span><div class="lang-bar-bg"><div class="lang-bar" style="width:35%"></div></div><span class="lang-level">A2</span></div>
+        <div class="lang-row"><span class="lang-name">Kannada</span><div class="lang-bar-bg"><div class="lang-bar" style="width:15%"></div></div><span class="lang-level">A1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Core <em>Skills</em> &amp; Capabilities</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">SAP SD Configuration</div></div>
+    <div class="skill-card"><div class="skill-icon">📦</div><div class="skill-name">Order Management</div></div>
+    <div class="skill-card"><div class="skill-icon">🔄</div><div class="skill-name">Order-to-Cash (OTC)</div></div>
+    <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">Business Partner (BP)</div></div>
+    <div class="skill-card"><div class="skill-icon">🔗</div><div class="skill-name">CVI Integration</div></div>
+    <div class="skill-card"><div class="skill-icon">📋</div><div class="skill-name">Functional Specs</div></div>
+    <div class="skill-card"><div class="skill-icon">💹</div><div class="skill-name">Pricing Procedure</div></div>
+    <div class="skill-card"><div class="skill-icon">📤</div><div class="skill-name">Output Determination</div></div>
+    <div class="skill-card"><div class="skill-icon">👥</div><div class="skill-name">Partner Determination</div></div>
+    <div class="skill-card"><div class="skill-icon">📂</div><div class="skill-name">Data Migration</div></div>
+    <div class="skill-card"><div class="skill-icon">🏗️</div><div class="skill-name">RICEFW Objects</div></div>
+    <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Master Data Mgmt</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <p class="section-label" style="color:var(--gold)">Career Journey</p>
+  <h2 class="section-title">Professional <em>Experience</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-client">Johnson &amp; Johnson <span class="exp-type">Implementation</span></div>
+            <div class="exp-role">SAP SD Consultant</div>
+            <div class="exp-company">Orcapod Consultancy · Hyderabad</div>
+          </div>
+          <span class="exp-date">Nov 2025 – Mar 2026</span>
+        </div>
+        <ul class="exp-list">
+          <li>Configured SAP S/4HANA Sales enterprise structures and the OTC cycle aligned to simplified business processes</li>
+          <li>Managed Business Partner (BP) configuration and CVI roles and groupings</li>
+          <li>Implemented modern output management using BRF+ for document determination and transmission</li>
+          <li>Collaborated cross-functionally to integrate Sales, MM, and FI within the S/4HANA model</li>
+          <li>Designed functional specifications for RICEFW objects with real-time Finance integration focus</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-client">Rezayat Group <span class="exp-type">Support</span></div>
+            <div class="exp-role">SAP SD Associate Consultant</div>
+            <div class="exp-company">Techsource Emerging INFO Technologies</div>
+          </div>
+          <span class="exp-date">Dec 2023 – Aug 2025</span>
+        </div>
+        <ul class="exp-list">
+          <li>Resolved high-priority S/4HANA Sales incidents to ensure minimal OTC disruption</li>
+          <li>Maintained Business Partner master data and resolved CVI integration issues</li>
+          <li>Troubleshot BRF+ document determination issues for correct output generation</li>
+          <li>Corrected data inconsistencies within the simplified S/4HANA data model</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-client">BMW <span class="exp-type">Implementation &amp; Support</span></div>
+            <div class="exp-role">SAP Associate Consultant</div>
+            <div class="exp-company">HCL Technologies · Bangalore</div>
+          </div>
+          <span class="exp-date">May 2022 – Nov 2023</span>
+        </div>
+        <ul class="exp-list">
+          <li>Gathered client requirements for S/4HANA Sales implementations aligned to Best Practices</li>
+          <li>Configured S/4HANA modules and BP settings for the simplified data environment</li>
+          <li>Managed IDoc processing and coordinated RICEFW optimisations with technical teams</li>
+          <li>Delivered end-user training on S/4HANA Sales functionalities and modern OTC workflows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-client">Shelby <span class="exp-type">Support &amp; Implementation</span></div>
+            <div class="exp-role">SAP Consultant</div>
+            <div class="exp-company">Universal Softech Hub · Bangalore</div>
+          </div>
+          <span class="exp-date">Sep 2020 – Apr 2022</span>
+        </div>
+        <ul class="exp-list">
+          <li>Led client consultations to identify requirements and recommend S/4HANA Sales solutions</li>
+          <li>Developed strategy plans to improve operational efficiency via optimised OTC workflows</li>
+          <li>Managed IDoc processing, batch jobs, and Sales–MM–FI integration issue resolution</li>
+          <li>Handled incidents and service requests delivering timely solutions to enhance user satisfaction</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title" style="margin-bottom:0.5rem">Let's <em>Connect</em></h2>
+  <p style="color:var(--muted);max-width:480px;margin:0 auto 2.5rem;font-size:0.95rem">Open to new opportunities, collaborations, and SAP S/4HANA discussions.</p>
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-label">Email</div>
+      <div class="contact-value">sgomedh@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div class="contact-label">Phone</div>
+      <div class="contact-value">+91 7207376138</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-label">Location</div>
+      <div class="contact-value">Nellore, India</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Srikar Gomedhikam · SAP S/4HANA Sales Consultant</p>
+</footer>
+
+</body>
+</html>
